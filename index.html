@@ -481,6 +481,9 @@ textarea { resize: vertical; min-height: 80px; }
     <div class="nav-item" onclick="goTo('caderno')">
       <span class="nav-icon">◻</span> Caderno
     </div>
+    <div class="nav-item" onclick="goTo('timer')">
+      <span class="nav-icon">⏱</span> Timer
+    </div>
     <div class="nav-section">Registro</div>
     <div class="nav-item" onclick="goTo('calendario')">
       <span class="nav-icon">⬕</span> Calendário
@@ -699,6 +702,80 @@ textarea { resize: vertical; min-height: 80px; }
 </div>
 
 <!-- ════════════ HORAS ════════════ -->
+<!-- ════════════ TIMER ════════════ -->
+<div id="page-timer" class="page">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Timer de Estudo</div>
+      <div class="page-sub">Inicie o cronômetro e registre sua sessão ao finalizar</div>
+    </div>
+  </div>
+
+  <div style="max-width:480px;margin:0 auto;">
+
+    <!-- Seleção de disciplina e tópico -->
+    <div class="card mb16">
+      <div style="font-size:13px;font-weight:500;color:var(--text2);margin-bottom:12px;">O que você vai estudar?</div>
+      <div class="form-group">
+        <label class="form-label">Disciplina</label>
+        <select id="timer-disc" onchange="timerDiscChanged()">
+          <option value="">Selecione...</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label class="form-label">Tópico (opcional)</label>
+        <select id="timer-topico">
+          <option value="">Selecione a disciplina primeiro</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Cronômetro -->
+    <div class="card" style="text-align:center;padding:36px 24px;">
+      <div id="timer-display" style="font-family:'Syne',sans-serif;font-size:72px;font-weight:800;color:var(--text);letter-spacing:-2px;line-height:1;margin-bottom:8px;">00:00:00</div>
+      <div id="timer-status" style="font-size:12px;color:var(--text3);margin-bottom:32px;">pronto para iniciar</div>
+
+      <!-- Progress ring -->
+      <div style="position:relative;width:160px;height:160px;margin:0 auto 32px;">
+        <svg width="160" height="160" style="position:absolute;top:0;left:0;transform:rotate(-90deg);">
+          <circle cx="80" cy="80" r="70" fill="none" stroke="var(--bg4)" stroke-width="6"/>
+          <circle id="timer-ring" cx="80" cy="80" r="70" fill="none" stroke="var(--accent)" stroke-width="6"
+            stroke-dasharray="439.8" stroke-dashoffset="439.8" stroke-linecap="round"
+            style="transition:stroke-dashoffset 1s linear;"/>
+        </svg>
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+          <div id="timer-session-min" style="font-family:'Syne',sans-serif;font-size:28px;font-weight:700;color:var(--text);line-height:1;">0</div>
+          <div style="font-size:11px;color:var(--text3);">minutos</div>
+        </div>
+      </div>
+
+      <!-- Botões -->
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button id="timer-btn-start" class="btn btn-primary" style="min-width:120px;font-size:14px;padding:12px 24px;" onclick="timerStart()">▶ Iniciar</button>
+        <button id="timer-btn-pause" class="btn btn-ghost" style="min-width:120px;font-size:14px;padding:12px 24px;display:none;" onclick="timerPause()">⏸ Pausar</button>
+        <button id="timer-btn-resume" class="btn btn-ghost" style="min-width:120px;font-size:14px;padding:12px 24px;display:none;" onclick="timerResume()">▶ Retomar</button>
+        <button id="timer-btn-stop" class="btn btn-danger" style="min-width:120px;font-size:14px;padding:12px 24px;display:none;" onclick="timerStop()">■ Finalizar</button>
+      </div>
+    </div>
+
+    <!-- Obs da sessão (aparece só quando rodando) -->
+    <div id="timer-obs-panel" class="card mt16" style="display:none;">
+      <label class="form-label">Anotação rápida (opcional)</label>
+      <textarea id="timer-obs" placeholder="O que você está estudando nessa sessão?" style="min-height:60px;"></textarea>
+    </div>
+
+    <!-- Sessões de hoje -->
+    <div class="card mt16">
+      <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:600;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;">
+        <span>Sessões de hoje</span>
+        <span id="timer-hoje-total" style="font-size:12px;color:var(--accent2);">0h estudadas</span>
+      </div>
+      <div id="timer-hoje-list"></div>
+    </div>
+
+  </div>
+</div>
+
 <div id="page-horas" class="page">
   <div class="page-header">
     <div>
@@ -1156,6 +1233,7 @@ function renderPage(page) {
   if (page === 'horas') renderHoras();
   if (page === 'questoes') renderQuestoes();
   if (page === 'jornada') renderJornada();
+  if (page === 'timer') renderTimer();
 }
 
 // ══════════════════════════════════════════════
@@ -2198,6 +2276,159 @@ function updateSidebar() {
 initTracker();
 updateSidebar();
 renderDashboard();
+
+// ══════════════════════════════════════════════
+// TIMER
+// ══════════════════════════════════════════════
+let timerInterval = null;
+let timerSeconds = 0;
+let timerRunning = false;
+let timerPaused = false;
+let timerStartTime = null;
+let timerGoalMinutes = 0;
+
+function renderTimer() {
+  // Populate discipline select
+  const sel = document.getElementById('timer-disc');
+  sel.innerHTML = '<option value="">Selecione...</option>' +
+    DISCIPLINES.map(d => `<option value="${d.id}">${d.name}</option>`).join('');
+  timerDiscChanged();
+  renderTimerHoje();
+}
+
+function timerDiscChanged() {
+  const discId = document.getElementById('timer-disc').value;
+  const topSel = document.getElementById('timer-topico');
+  if (!discId) {
+    topSel.innerHTML = '<option value="">Selecione a disciplina primeiro</option>';
+    return;
+  }
+  const tracker = getTracker();
+  const topics = Object.keys(tracker[discId] || {});
+  topSel.innerHTML = '<option value="">— nenhum tópico específico —</option>' +
+    topics.map(t => `<option value="${t}">${t}</option>`).join('');
+}
+
+function timerStart() {
+  const discId = document.getElementById('timer-disc').value;
+  if (!discId) { alert('Selecione a disciplina antes de iniciar.'); return; }
+  timerSeconds = 0;
+  timerRunning = true;
+  timerPaused = false;
+  timerStartTime = new Date();
+  timerGoalMinutes = 120; // padrão 2h pra o ring
+  document.getElementById('timer-btn-start').style.display = 'none';
+  document.getElementById('timer-btn-pause').style.display = 'inline-flex';
+  document.getElementById('timer-btn-stop').style.display = 'inline-flex';
+  document.getElementById('timer-obs-panel').style.display = 'block';
+  document.getElementById('timer-status').textContent = 'estudando...';
+  document.getElementById('timer-status').style.color = 'var(--green)';
+  timerInterval = setInterval(timerTick, 1000);
+}
+
+function timerPause() {
+  timerPaused = true;
+  timerRunning = false;
+  clearInterval(timerInterval);
+  document.getElementById('timer-btn-pause').style.display = 'none';
+  document.getElementById('timer-btn-resume').style.display = 'inline-flex';
+  document.getElementById('timer-status').textContent = 'pausado';
+  document.getElementById('timer-status').style.color = 'var(--amber)';
+}
+
+function timerResume() {
+  timerRunning = true;
+  timerPaused = false;
+  document.getElementById('timer-btn-resume').style.display = 'none';
+  document.getElementById('timer-btn-pause').style.display = 'inline-flex';
+  document.getElementById('timer-status').textContent = 'estudando...';
+  document.getElementById('timer-status').style.color = 'var(--green)';
+  timerInterval = setInterval(timerTick, 1000);
+}
+
+function timerStop() {
+  if (timerSeconds < 60 && !confirm('Menos de 1 minuto registrado. Salvar mesmo assim?')) return;
+  clearInterval(timerInterval);
+  timerRunning = false;
+  timerPaused = false;
+
+  const discId = document.getElementById('timer-disc').value;
+  const topicoVal = document.getElementById('timer-topico').value;
+  const obs = document.getElementById('timer-obs').value.trim();
+  const disc = DISCIPLINES.find(d => d.id === discId);
+  const duracao = Math.max(1, Math.round(timerSeconds / 60));
+  const data = new Date().toISOString().slice(0,10);
+
+  const sessoes = getSessoes();
+  sessoes.push({ id: Date.now(), data, disc: disc.name, topico: topicoVal, duracao, obs });
+  S.set('sessoes', sessoes);
+
+  // Reset UI
+  timerSeconds = 0;
+  timerUpdateDisplay();
+  document.getElementById('timer-ring').setAttribute('stroke-dashoffset', '439.8');
+  document.getElementById('timer-session-min').textContent = '0';
+  document.getElementById('timer-btn-start').style.display = 'inline-flex';
+  document.getElementById('timer-btn-pause').style.display = 'none';
+  document.getElementById('timer-btn-resume').style.display = 'none';
+  document.getElementById('timer-btn-stop').style.display = 'none';
+  document.getElementById('timer-obs-panel').style.display = 'none';
+  document.getElementById('timer-obs').value = '';
+  document.getElementById('timer-status').textContent = 'sessão salva! ✓';
+  document.getElementById('timer-status').style.color = 'var(--green)';
+  setTimeout(() => {
+    document.getElementById('timer-status').textContent = 'pronto para iniciar';
+    document.getElementById('timer-status').style.color = 'var(--text3)';
+  }, 2500);
+
+  renderTimerHoje();
+  updateSidebar();
+}
+
+function timerTick() {
+  timerSeconds++;
+  timerUpdateDisplay();
+}
+
+function timerUpdateDisplay() {
+  const h = Math.floor(timerSeconds / 3600);
+  const m = Math.floor((timerSeconds % 3600) / 60);
+  const s = timerSeconds % 60;
+  document.getElementById('timer-display').textContent =
+    String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+  const totalMin = Math.floor(timerSeconds / 60);
+  document.getElementById('timer-session-min').textContent = totalMin;
+  // Ring: 1 full circle = 120min goal (circumference = 439.8)
+  const pct = Math.min(timerSeconds / (timerGoalMinutes * 60), 1);
+  const offset = 439.8 - (439.8 * pct);
+  document.getElementById('timer-ring').setAttribute('stroke-dashoffset', offset.toFixed(1));
+  // Change ring color as time progresses
+  const color = pct < 0.5 ? 'var(--accent)' : pct < 0.85 ? 'var(--green)' : 'var(--amber)';
+  document.getElementById('timer-ring').setAttribute('stroke', color);
+}
+
+function renderTimerHoje() {
+  const hoje = new Date().toISOString().slice(0,10);
+  const sessoes = getSessoes().filter(s => s.data === hoje).reverse();
+  const totalMin = sessoes.reduce((a,s) => a + s.duracao, 0);
+  document.getElementById('timer-hoje-total').textContent = formatH(totalMin) + ' estudadas';
+  const el = document.getElementById('timer-hoje-list');
+  if (sessoes.length === 0) {
+    el.innerHTML = '<div style="font-size:12px;color:var(--text3);padding:8px 0;">Nenhuma sessão hoje ainda.</div>';
+    return;
+  }
+  el.innerHTML = sessoes.map(s => {
+    const disc = DISCIPLINES.find(d => d.name === s.disc);
+    return `<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);">
+      <div style="width:3px;height:36px;border-radius:2px;background:${disc?.color||'var(--accent)'};flex-shrink:0;"></div>
+      <div style="flex:1;min-width:0;">
+        <div style="font-size:13px;font-weight:500;color:${disc?.color||'var(--text)'};">${s.disc}</div>
+        <div style="font-size:11px;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${s.topico||'sessão geral'}</div>
+      </div>
+      <span style="font-family:'Syne',sans-serif;font-size:14px;font-weight:600;color:var(--text2);">${formatH(s.duracao)}</span>
+    </div>`;
+  }).join('');
+}
 </script>
 </body>
 </html>
