@@ -1,0 +1,2203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Concurso — Plataforma de Estudos</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0e0f13;
+  --bg2: #15161c;
+  --bg3: #1c1e27;
+  --bg4: #242633;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --text: #f0f0f5;
+  --text2: #9a9bb0;
+  --text3: #5a5b70;
+  --accent: #7c6af7;
+  --accent2: #a594ff;
+  --accent-dim: rgba(124,106,247,0.15);
+  --green: #4ade80;
+  --green-dim: rgba(74,222,128,0.12);
+  --amber: #fbbf24;
+  --amber-dim: rgba(251,191,36,0.12);
+  --red: #f87171;
+  --red-dim: rgba(248,113,113,0.12);
+  --blue: #60a5fa;
+  --blue-dim: rgba(96,165,250,0.12);
+  --teal: #2dd4bf;
+  --teal-dim: rgba(45,212,191,0.12);
+  --pink: #f472b6;
+  --pink-dim: rgba(244,114,182,0.12);
+  --r: 10px;
+  --r2: 14px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 14px; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  overflow: hidden;
+}
+
+/* ── SIDEBAR ── */
+#sidebar {
+  width: 220px;
+  min-width: 220px;
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  height: 100vh;
+  position: fixed;
+  left: 0; top: 0;
+  z-index: 100;
+}
+.sidebar-logo {
+  padding: 24px 20px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.sidebar-logo h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+}
+.sidebar-logo span {
+  font-size: 11px;
+  color: var(--text3);
+  font-weight: 400;
+  display: block;
+  margin-top: 2px;
+}
+.sidebar-nav {
+  flex: 1;
+  padding: 12px 10px;
+  overflow-y: auto;
+}
+.nav-section {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text3);
+  font-weight: 500;
+  padding: 8px 10px 4px;
+  margin-top: 8px;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--text2);
+  font-size: 13px;
+  font-weight: 400;
+  transition: all 0.15s;
+  margin-bottom: 1px;
+}
+.nav-item:hover { background: var(--bg3); color: var(--text); }
+.nav-item.active { background: var(--accent-dim); color: var(--accent2); font-weight: 500; }
+.nav-icon { font-size: 16px; width: 20px; text-align: center; flex-shrink: 0; }
+.sidebar-footer {
+  padding: 14px 16px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--text3);
+}
+.progress-mini { height: 3px; background: var(--bg4); border-radius: 2px; margin-top: 6px; overflow: hidden; }
+.progress-mini-fill { height: 100%; background: var(--accent); border-radius: 2px; transition: width 0.5s; }
+
+/* ── MAIN ── */
+#main {
+  margin-left: 220px;
+  flex: 1;
+  height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.page { display: none; padding: 28px 32px; min-height: 100vh; }
+.page.active { display: block; }
+.page-header {
+  margin-bottom: 28px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.page-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+}
+.page-sub { font-size: 13px; color: var(--text2); margin-top: 4px; }
+
+/* ── CARDS ── */
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  padding: 20px;
+}
+.card-sm { padding: 14px 16px; }
+.stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+.stat-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  padding: 16px 18px;
+}
+.stat-label { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+.stat-val { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 700; color: var(--text); line-height: 1; }
+.stat-sub { font-size: 11px; color: var(--text3); margin-top: 4px; }
+.stat-accent { color: var(--accent2); }
+.stat-green { color: var(--green); }
+.stat-amber { color: var(--amber); }
+
+/* ── TAGS / BADGES ── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 10px;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 20px;
+  letter-spacing: 0.03em;
+}
+.badge-purple { background: var(--accent-dim); color: var(--accent2); }
+.badge-green { background: var(--green-dim); color: var(--green); }
+.badge-amber { background: var(--amber-dim); color: var(--amber); }
+.badge-red { background: var(--red-dim); color: var(--red); }
+.badge-blue { background: var(--blue-dim); color: var(--blue); }
+.badge-teal { background: var(--teal-dim); color: var(--teal); }
+.badge-pink { background: var(--pink-dim); color: var(--pink); }
+
+/* ── BUTTONS ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: all 0.15s;
+}
+.btn-primary { background: var(--accent); color: white; }
+.btn-primary:hover { background: var(--accent2); }
+.btn-ghost { background: transparent; color: var(--text2); border: 1px solid var(--border2); }
+.btn-ghost:hover { background: var(--bg3); color: var(--text); }
+.btn-danger { background: var(--red-dim); color: var(--red); border: 1px solid rgba(248,113,113,0.2); }
+.btn-danger:hover { background: rgba(248,113,113,0.2); }
+.btn-sm { padding: 5px 10px; font-size: 12px; }
+
+/* ── FORMS ── */
+.form-group { margin-bottom: 14px; }
+.form-label { display: block; font-size: 12px; color: var(--text2); margin-bottom: 5px; font-weight: 500; }
+input, select, textarea {
+  width: 100%;
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  padding: 9px 12px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+select option { background: var(--bg3); }
+textarea { resize: vertical; min-height: 80px; }
+
+/* ── TABLE ── */
+.tbl { width: 100%; border-collapse: collapse; }
+.tbl th {
+  text-align: left;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text3);
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  font-weight: 500;
+}
+.tbl td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text2);
+  vertical-align: middle;
+}
+.tbl tr:last-child td { border-bottom: none; }
+.tbl tr:hover td { background: rgba(255,255,255,0.02); }
+.tbl td.bold { color: var(--text); font-weight: 500; }
+
+/* ── MODAL ── */
+.modal-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: 16px;
+  padding: 24px;
+  width: 480px;
+  max-width: 95vw;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.modal-title { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 18px; }
+.modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 18px; }
+
+/* ── PROGRESS BAR ── */
+.prog-bar { height: 6px; background: var(--bg4); border-radius: 3px; overflow: hidden; }
+.prog-fill { height: 100%; border-radius: 3px; background: var(--accent); transition: width 0.4s; }
+
+/* ── TABS ── */
+.tab-bar { display: flex; gap: 4px; background: var(--bg3); border-radius: 10px; padding: 4px; margin-bottom: 20px; }
+.tab-btn {
+  flex: 1;
+  padding: 7px 12px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: var(--text2);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: center;
+}
+.tab-btn.active { background: var(--bg2); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.3); }
+
+/* ── GRID UTILS ── */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.flex { display: flex; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.flex-center { display: flex; align-items: center; }
+.gap8 { gap: 8px; }
+.gap12 { gap: 12px; }
+.mt8 { margin-top: 8px; }
+.mt12 { margin-top: 12px; }
+.mt16 { margin-top: 16px; }
+.mt20 { margin-top: 20px; }
+.mb12 { margin-bottom: 12px; }
+.mb16 { margin-bottom: 16px; }
+
+/* ── DISC COLORS ── */
+.disc-port { color: #60a5fa; }
+.disc-dadm { color: #f87171; }
+.disc-dcon { color: #c084fc; }
+.disc-etica { color: #4ade80; }
+.disc-info { color: #fbbf24; }
+.disc-com { color: #2dd4bf; }
+.disc-rlog { color: #f472b6; }
+
+/* ── FLASHCARD ── */
+.flashcard-wrap { perspective: 1000px; }
+.flashcard {
+  width: 100%;
+  min-height: 180px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.5s;
+  cursor: pointer;
+}
+.flashcard.flipped { transform: rotateY(180deg); }
+.fc-face {
+  position: absolute; inset: 0;
+  backface-visibility: hidden;
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+}
+.fc-back { transform: rotateY(180deg); background: var(--accent-dim); border-color: rgba(124,106,247,0.3); }
+.fc-hint { font-size: 10px; color: var(--text3); position: absolute; bottom: 12px; }
+
+/* ── CALENDAR ── */
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cal-day-name { text-align: center; font-size: 10px; color: var(--text3); padding: 6px 0; text-transform: uppercase; letter-spacing: 0.05em; }
+.cal-day {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--text2);
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.1s;
+  position: relative;
+  gap: 2px;
+}
+.cal-day:hover { background: var(--bg3); border-color: var(--border); }
+.cal-day.today { border-color: var(--accent); color: var(--accent2); font-weight: 700; }
+.cal-day.has-event::after { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); position: absolute; bottom: 4px; }
+.cal-day.other-month { color: var(--text3); }
+.cal-day.studied { background: var(--green-dim); }
+.cal-day.planned { background: var(--accent-dim); }
+.cal-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.cal-nav button { background: var(--bg3); border: 1px solid var(--border); border-radius: 7px; color: var(--text2); padding: 6px 12px; cursor: pointer; font-size: 13px; }
+.cal-nav button:hover { color: var(--text); }
+
+/* ── HORAS CHART ── */
+.bar-chart { display: flex; align-items: flex-end; gap: 4px; height: 120px; padding-bottom: 4px; }
+.bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.bar { width: 100%; background: var(--accent); border-radius: 4px 4px 0 0; min-height: 2px; transition: height 0.4s; cursor: pointer; }
+.bar:hover { background: var(--accent2); }
+.bar-label { font-size: 9px; color: var(--text3); }
+.bar-val { font-size: 9px; color: var(--text2); }
+
+/* ── JORNADA ── */
+.journal-entry {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  position: relative;
+}
+.journal-date { font-size: 11px; color: var(--text3); margin-bottom: 6px; }
+.journal-text { font-size: 13px; color: var(--text2); line-height: 1.7; white-space: pre-wrap; }
+.journal-mood { position: absolute; top: 14px; right: 14px; font-size: 18px; }
+
+/* ── CADERNO ── */
+.note-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.note-card:hover { border-color: var(--border2); }
+.note-title { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+.note-preview { font-size: 12px; color: var(--text3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.note-meta { font-size: 11px; color: var(--text3); margin-top: 8px; display: flex; gap: 10px; }
+
+/* ── TRACKER STATUS ── */
+.status-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; margin-right: 5px; }
+.s-pendente { background: var(--text3); }
+.s-assistindo { background: var(--blue); }
+.s-flashcards { background: var(--accent); }
+.s-questoes { background: var(--amber); }
+.s-revisando { background: var(--teal); }
+.s-concluido { background: var(--green); }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--bg4); border-radius: 2px; }
+
+/* ── EMPTY STATE ── */
+.empty { text-align: center; padding: 48px 24px; color: var(--text3); }
+.empty-icon { font-size: 32px; margin-bottom: 12px; }
+.empty-text { font-size: 14px; }
+
+/* ── REVISAO CARD ── */
+.rev-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 9px;
+  background: var(--bg3);
+  margin-bottom: 6px;
+  border: 1px solid var(--border);
+}
+.rev-days { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; color: var(--amber); min-width: 40px; }
+.rev-days.urgent { color: var(--red); }
+.rev-days.ok { color: var(--green); }
+
+/* ── QUESTOES ── */
+.q-stat-row { display: grid; grid-template-columns: repeat(5,1fr); gap: 10px; margin-bottom: 20px; }
+
+/* ── DELETE BTN ── */
+.del-btn { background: none; border: none; color: var(--text3); cursor: pointer; padding: 4px; border-radius: 4px; font-size: 14px; }
+.del-btn:hover { color: var(--red); background: var(--red-dim); }
+
+/* responsive */
+@media (max-width: 900px) {
+  .stat-grid { grid-template-columns: repeat(2,1fr); }
+  .grid2, .grid3 { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sidebar-logo">
+    <h1>Rumo ao Concurso</h1>
+    <span>plataforma de estudos</span>
+  </div>
+  <div class="sidebar-nav">
+    <div class="nav-section">Visão Geral</div>
+    <div class="nav-item active" onclick="goTo('dashboard')">
+      <span class="nav-icon">⬡</span> Dashboard
+    </div>
+    <div class="nav-section">Estudo</div>
+    <div class="nav-item" onclick="goTo('tracker')">
+      <span class="nav-icon">✓</span> Tracker
+    </div>
+    <div class="nav-item" onclick="goTo('revisao')">
+      <span class="nav-icon">↺</span> Ciclo de Revisão
+    </div>
+    <div class="nav-item" onclick="goTo('flashcards')">
+      <span class="nav-icon">◈</span> Flashcards
+    </div>
+    <div class="nav-item" onclick="goTo('caderno')">
+      <span class="nav-icon">◻</span> Caderno
+    </div>
+    <div class="nav-section">Registro</div>
+    <div class="nav-item" onclick="goTo('calendario')">
+      <span class="nav-icon">⬕</span> Calendário
+    </div>
+    <div class="nav-item" onclick="goTo('horas')">
+      <span class="nav-icon">◷</span> Horas
+    </div>
+    <div class="nav-item" onclick="goTo('questoes')">
+      <span class="nav-icon">◎</span> Questões
+    </div>
+    <div class="nav-item" onclick="goTo('jornada')">
+      <span class="nav-icon">✦</span> Jornada
+    </div>
+  </div>
+  <div class="sidebar-footer">
+    <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+      <span>progresso geral</span>
+      <span id="sb-pct" style="color:var(--accent2)">0%</span>
+    </div>
+    <div class="progress-mini"><div class="progress-mini-fill" id="sb-prog" style="width:0%"></div></div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main id="main">
+
+<!-- ════════════ DASHBOARD ════════════ -->
+<div id="page-dashboard" class="page active">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Dashboard</div>
+      <div class="page-sub" id="dash-greeting">Bom estudo!</div>
+    </div>
+    <button class="btn btn-primary" onclick="openModal('modal-sessao')">+ Registrar sessão</button>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-label">Tópicos concluídos</div>
+      <div class="stat-val stat-green" id="stat-concluidos">0</div>
+      <div class="stat-sub" id="stat-total-top">de 57 tópicos</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Horas estudadas</div>
+      <div class="stat-val stat-accent" id="stat-horas">0h</div>
+      <div class="stat-sub">total acumulado</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Questões resolvidas</div>
+      <div class="stat-val" id="stat-questoes">0</div>
+      <div class="stat-sub" id="stat-acerto">— aproveitamento</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Flashcards criados</div>
+      <div class="stat-val stat-amber" id="stat-cards">0</div>
+      <div class="stat-sub" id="stat-rev-hoje">0 para revisar hoje</div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="flex-between mb12">
+        <span style="font-family:'Syne',sans-serif;font-size:14px;font-weight:600;">Progresso por disciplina</span>
+      </div>
+      <div id="disc-progress-list"></div>
+    </div>
+    <div class="card">
+      <div class="flex-between mb12">
+        <span style="font-family:'Syne',sans-serif;font-size:14px;font-weight:600;">Próximas revisões</span>
+        <span class="badge badge-purple" id="badge-rev-count">0 pendentes</span>
+      </div>
+      <div id="dash-revisoes"></div>
+    </div>
+  </div>
+
+  <div class="grid2 mt16">
+    <div class="card">
+      <div class="flex-between mb12">
+        <span style="font-family:'Syne',sans-serif;font-size:14px;font-weight:600;">Horas — últimos 7 dias</span>
+      </div>
+      <div class="bar-chart" id="dash-horas-chart"></div>
+      <div style="display:flex;gap:4px;margin-top:4px;" id="dash-horas-labels"></div>
+    </div>
+    <div class="card">
+      <div class="flex-between mb12">
+        <span style="font-family:'Syne',sans-serif;font-size:14px;font-weight:600;">Jornada recente</span>
+        <button class="btn btn-ghost btn-sm" onclick="goTo('jornada')">Ver tudo</button>
+      </div>
+      <div id="dash-jornada-preview"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ TRACKER ════════════ -->
+<div id="page-tracker" class="page">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Tracker de Tópicos</div>
+      <div class="page-sub">Acompanhe o avanço em cada disciplina</div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <select id="tracker-filter" onchange="renderTracker()" style="width:auto;padding:8px 12px;">
+        <option value="all">Todos os status</option>
+        <option value="a estudar">A estudar</option>
+        <option value="assistindo aula">Assistindo aula</option>
+        <option value="fazendo flashcards">Fazendo flashcards</option>
+        <option value="resolvendo questões">Resolvendo questões</option>
+        <option value="revisando">Revisando</option>
+        <option value="concluído">Concluído</option>
+      </select>
+      <button class="btn btn-ghost" onclick="openModalTopicos()">✎ Editar tópicos</button>
+    </div>
+  </div>
+  <div id="tracker-container"></div>
+</div>
+
+<!-- ════════════ CICLO DE REVISÃO ════════════ -->
+<div id="page-revisao" class="page">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Ciclo de Revisão</div>
+      <div class="page-sub">Revisão espaçada: 1 dia → 7 dias → 21 dias → 60 dias</div>
+    </div>
+  </div>
+  <div class="tab-bar" style="max-width:400px;">
+    <button class="tab-btn active" onclick="switchRevTab('pendentes',this)">Pendentes</button>
+    <button class="tab-btn" onclick="switchRevTab('todos',this)">Todos os tópicos</button>
+    <button class="tab-btn" onclick="switchRevTab('concluidos',this)">Concluídos</button>
+  </div>
+  <div id="rev-content"></div>
+</div>
+
+<!-- ════════════ FLASHCARDS ════════════ -->
+<div id="page-flashcards" class="page">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Flashcards</div>
+      <div class="page-sub">Crie, revise e organize seus cards</div>
+    </div>
+    <button class="btn btn-primary" onclick="openModal('modal-flashcard')">+ Novo card</button>
+  </div>
+  <div class="tab-bar" style="max-width:500px;">
+    <button class="tab-btn active" onclick="switchFcTab('revisar',this)">Revisar agora</button>
+    <button class="tab-btn" onclick="switchFcTab('todos',this)">Todos os cards</button>
+    <button class="tab-btn" onclick="switchFcTab('criar',this)">Criar cards</button>
+  </div>
+  <div id="fc-content"></div>
+</div>
+
+<!-- ════════════ CADERNO ════════════ -->
+<div id="page-caderno" class="page">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Caderno Digital</div>
+      <div class="page-sub">Anote, organize e consulte suas anotações</div>
+    </div>
+    <button class="btn btn-primary" onclick="openNoteEditor(null)">+ Nova nota</button>
+  </div>
+  <div class="grid2">
+    <div>
+      <div style="margin-bottom:12px;">
+        <input type="text" id="note-search" placeholder="Buscar notas..." oninput="renderCaderno()" style="margin-bottom:8px;">
+        <select id="note-filter-disc" onchange="renderCaderno()" style="width:100%;">
+          <option value="">Todas as disciplinas</option>
+          <option>Língua Portuguesa</option>
+          <option>Direito Administrativo</option>
+          <option>Direito Constitucional</option>
+          <option>Ética no Serviço Público</option>
+          <option>Noções de Informática</option>
+          <option>Comunicação Social / Jornalismo</option>
+        <option>Raciocínio Lógico e Matemático</option>
+          <option>Geral</option>
+        </select>
+      </div>
+      <div id="note-list"></div>
+    </div>
+    <div id="note-editor-panel">
+      <div class="card" style="height:calc(100vh - 180px);display:flex;flex-direction:column;">
+        <div id="note-editor-content" style="flex:1;display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:13px;">
+          Selecione uma nota ou crie uma nova
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ CALENDÁRIO ════════════ -->
+<div id="page-calendario" class="page">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Calendário</div>
+      <div class="page-sub">Planeje e registre suas sessões de estudo</div>
+    </div>
+    <button class="btn btn-primary" onclick="openModal('modal-evento')">+ Adicionar evento</button>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="cal-nav">
+        <button onclick="calPrev()">← Anterior</button>
+        <span id="cal-month-label" style="font-family:'Syne',sans-serif;font-weight:600;font-size:14px;"></span>
+        <button onclick="calNext()">Próximo →</button>
+      </div>
+      <div class="cal-grid" id="cal-grid"></div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:12px;">
+        <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:600;margin-bottom:12px;" id="cal-selected-date">Selecione um dia</div>
+        <div id="cal-day-events"></div>
+      </div>
+      <div class="card">
+        <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:600;margin-bottom:12px;">Próximos eventos</div>
+        <div id="cal-upcoming"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ HORAS ════════════ -->
+<div id="page-horas" class="page">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Registro de Horas</div>
+      <div class="page-sub">Monitore seu tempo de estudo</div>
+    </div>
+    <button class="btn btn-primary" onclick="openModal('modal-sessao')">+ Registrar sessão</button>
+  </div>
+  <div class="q-stat-row" style="grid-template-columns:repeat(4,1fr);">
+    <div class="stat-card"><div class="stat-label">Total acumulado</div><div class="stat-val stat-accent" id="h-total">0h</div></div>
+    <div class="stat-card"><div class="stat-label">Esta semana</div><div class="stat-val" id="h-semana">0h</div></div>
+    <div class="stat-card"><div class="stat-label">Este mês</div><div class="stat-val stat-green" id="h-mes">0h</div></div>
+    <div class="stat-card"><div class="stat-label">Média/dia (30d)</div><div class="stat-val stat-amber" id="h-media">0h</div></div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:600;margin-bottom:16px;">Horas por semana (últimas 8)</div>
+      <div class="bar-chart" style="height:140px;" id="h-weekly-chart"></div>
+      <div style="display:flex;gap:4px;margin-top:6px;" id="h-weekly-labels"></div>
+    </div>
+    <div class="card">
+      <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:600;margin-bottom:16px;">Por disciplina</div>
+      <div id="h-by-disc"></div>
+    </div>
+  </div>
+  <div class="card mt16">
+    <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:600;margin-bottom:16px;">Histórico de sessões</div>
+    <table class="tbl">
+      <thead><tr><th>Data</th><th>Disciplina</th><th>Tópico</th><th>Duração</th><th>Notas</th><th></th></tr></thead>
+      <tbody id="h-history"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ════════════ QUESTÕES ════════════ -->
+<div id="page-questoes" class="page">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Registro de Questões</div>
+      <div class="page-sub">Acompanhe seu desempenho por disciplina</div>
+    </div>
+    <button class="btn btn-primary" onclick="openModal('modal-questao')">+ Registrar questões</button>
+  </div>
+  <div class="q-stat-row">
+    <div class="stat-card"><div class="stat-label">Total resolvidas</div><div class="stat-val" id="q-total">0</div></div>
+    <div class="stat-card"><div class="stat-label">Corretas</div><div class="stat-val stat-green" id="q-certas">0</div></div>
+    <div class="stat-card"><div class="stat-label">Erradas</div><div class="stat-val stat-red" id="q-erradas" style="color:var(--red)">0</div></div>
+    <div class="stat-card"><div class="stat-label">Aproveitamento</div><div class="stat-val stat-accent" id="q-pct">—</div></div>
+    <div class="stat-card"><div class="stat-label">Caderno de erros</div><div class="stat-val stat-amber" id="q-erros-count">0</div></div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:600;margin-bottom:16px;">Por disciplina</div>
+      <table class="tbl">
+        <thead><tr><th>Disciplina</th><th>Total</th><th>Certas</th><th>%</th></tr></thead>
+        <tbody id="q-by-disc"></tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:600;margin-bottom:16px;">Caderno de erros</div>
+      <div id="q-erros-list"></div>
+    </div>
+  </div>
+  <div class="card mt16">
+    <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:600;margin-bottom:16px;">Histórico</div>
+    <table class="tbl">
+      <thead><tr><th>Data</th><th>Disciplina</th><th>Tópico</th><th>Total</th><th>Certas</th><th>%</th><th></th></tr></thead>
+      <tbody id="q-history"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ════════════ JORNADA ════════════ -->
+<div id="page-jornada" class="page">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Jornada de Estudos</div>
+      <div class="page-sub">Seu diário — registre conquistas, dificuldades e reflexões</div>
+    </div>
+    <button class="btn btn-primary" onclick="openModal('modal-jornada')">+ Nova entrada</button>
+  </div>
+  <div id="jornada-list"></div>
+</div>
+
+</main>
+
+<!-- ════════════ MODAIS ════════════ -->
+
+<!-- Modal: Sessão de estudos -->
+<div class="modal-overlay" id="modal-sessao">
+  <div class="modal">
+    <div class="modal-title">Registrar sessão de estudo</div>
+    <div class="form-group">
+      <label class="form-label">Data</label>
+      <input type="date" id="s-data">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Disciplina</label>
+      <select id="s-disc">
+        <option>Língua Portuguesa</option>
+        <option>Direito Administrativo</option>
+        <option>Direito Constitucional</option>
+        <option>Ética no Serviço Público</option>
+        <option>Noções de Informática</option>
+        <option>Comunicação Social / Jornalismo</option>
+        <option>Raciocínio Lógico e Matemático</option>
+        <option>Geral / Revisão</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Tópico estudado</label>
+      <input type="text" id="s-topico" placeholder="Ex: Concordância verbal">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Duração (em minutos)</label>
+      <input type="number" id="s-duracao" placeholder="Ex: 90" min="1">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Observações (opcional)</label>
+      <textarea id="s-obs" placeholder="Como foi a sessão?"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modal-sessao')">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveSessao()">Salvar sessão</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Flashcard -->
+<div class="modal-overlay" id="modal-flashcard">
+  <div class="modal">
+    <div class="modal-title">Novo Flashcard</div>
+    <div class="form-group">
+      <label class="form-label">Disciplina</label>
+      <select id="fc-disc">
+        <option>Língua Portuguesa</option>
+        <option>Direito Administrativo</option>
+        <option>Direito Constitucional</option>
+        <option>Ética no Serviço Público</option>
+        <option>Noções de Informática</option>
+        <option>Comunicação Social / Jornalismo</option>
+        <option>Raciocínio Lógico e Matemático</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Frente (pergunta / conceito)</label>
+      <textarea id="fc-frente" placeholder="O que é o princípio da legalidade?"></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Verso (resposta / definição)</label>
+      <textarea id="fc-verso" placeholder="A Administração só pode fazer o que a lei autoriza..."></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Tags (opcional)</label>
+      <input type="text" id="fc-tags" placeholder="LIMPE, lei seca, Art. 37">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modal-flashcard')">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveFlashcard()">Criar card</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Questão -->
+<div class="modal-overlay" id="modal-questao">
+  <div class="modal">
+    <div class="modal-title">Registrar questões</div>
+    <div class="form-group">
+      <label class="form-label">Data</label>
+      <input type="date" id="q-data">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Disciplina</label>
+      <select id="q-disc">
+        <option>Língua Portuguesa</option>
+        <option>Direito Administrativo</option>
+        <option>Direito Constitucional</option>
+        <option>Ética no Serviço Público</option>
+        <option>Noções de Informática</option>
+        <option>Comunicação Social / Jornalismo</option>
+        <option>Raciocínio Lógico e Matemático</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Tópico</label>
+      <input type="text" id="q-topico" placeholder="Ex: Concordância verbal">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Total de questões resolvidas</label>
+      <input type="number" id="q-total-inp" placeholder="Ex: 20" min="1">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Questões corretas</label>
+      <input type="number" id="q-certas-inp" placeholder="Ex: 14" min="0">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Anotação de erros (opcional)</label>
+      <textarea id="q-erro-desc" placeholder="Errei as questões sobre regência verbal..."></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modal-questao')">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveQuestao()">Registrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Evento calendário -->
+<div class="modal-overlay" id="modal-evento">
+  <div class="modal">
+    <div class="modal-title">Adicionar evento</div>
+    <div class="form-group">
+      <label class="form-label">Data</label>
+      <input type="date" id="ev-data">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Tipo</label>
+      <select id="ev-tipo">
+        <option value="estudo">Sessão de estudo planejada</option>
+        <option value="revisao">Revisão</option>
+        <option value="simulado">Simulado</option>
+        <option value="prova">Prova / concurso</option>
+        <option value="outro">Outro</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Descrição</label>
+      <input type="text" id="ev-desc" placeholder="Ex: Estudar Dir. Administrativo">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modal-evento')">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveEvento()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Jornada -->
+<div class="modal-overlay" id="modal-jornada">
+  <div class="modal">
+    <div class="modal-title">Nova entrada na jornada</div>
+    <div class="form-group">
+      <label class="form-label">Humor / sentimento de hoje</label>
+      <select id="j-mood">
+        <option value="🔥">🔥 Animado e focado</option>
+        <option value="📚">📚 Produtivo</option>
+        <option value="😐">😐 Dia neutro</option>
+        <option value="😓">😓 Cansado mas fui</option>
+        <option value="💪">💪 Superei uma dificuldade</option>
+        <option value="🤔">🤔 Confuso com o conteúdo</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">O que estudei hoje</label>
+      <input type="text" id="j-estudou" placeholder="Ex: Concordância verbal + 20 questões">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Reflexão, conquista ou dificuldade</label>
+      <textarea id="j-texto" placeholder="Conte como foi o dia de estudos..."></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modal-jornada')">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveJornada()">Registrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Nota -->
+<div class="modal-overlay" id="modal-nota">
+  <div class="modal" style="width:600px;">
+    <div class="modal-title" id="modal-nota-title">Nova nota</div>
+    <div class="form-group">
+      <label class="form-label">Título</label>
+      <input type="text" id="nota-titulo" placeholder="Título da nota">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Disciplina</label>
+      <select id="nota-disc">
+        <option>Língua Portuguesa</option>
+        <option>Direito Administrativo</option>
+        <option>Direito Constitucional</option>
+        <option>Ética no Serviço Público</option>
+        <option>Noções de Informática</option>
+        <option>Comunicação Social / Jornalismo</option>
+        <option>Raciocínio Lógico e Matemático</option>
+        <option>Geral</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Conteúdo</label>
+      <textarea id="nota-texto" style="min-height:200px;" placeholder="Suas anotações..."></textarea>
+    </div>
+    <input type="hidden" id="nota-editing-id">
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modal-nota')">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveNota()">Salvar nota</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Editar Tópicos -->
+<div class="modal-overlay" id="modal-topicos">
+  <div class="modal" style="width:620px;max-height:85vh;">
+    <div class="modal-title">Editar tópicos por disciplina</div>
+    <div class="form-group">
+      <label class="form-label">Disciplina</label>
+      <select id="mt-disc" onchange="renderModalTopicos()" style="width:100%;">
+      </select>
+    </div>
+    <div style="font-size:12px;color:var(--text2);margin-bottom:10px;">
+      Arraste para reordenar · clique no nome para renomear · ✕ para remover
+    </div>
+    <div id="mt-list" style="max-height:320px;overflow-y:auto;margin-bottom:14px;"></div>
+    <div style="display:flex;gap:8px;margin-bottom:4px;">
+      <input type="text" id="mt-new" placeholder="Nome do novo tópico..." style="flex:1;">
+      <button class="btn btn-primary btn-sm" onclick="addTopico()">+ Adicionar</button>
+    </div>
+    <div class="modal-actions" style="margin-top:14px;">
+      <button class="btn btn-ghost" onclick="closeModal('modal-topicos')">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════
+// DATA & STATE
+// ══════════════════════════════════════════════
+
+const DISCIPLINES = [
+  { id:'port', name:'Língua Portuguesa', color:'#60a5fa', cls:'disc-port' },
+  { id:'dadm', name:'Direito Administrativo', color:'#f87171', cls:'disc-dadm' },
+  { id:'dcon', name:'Direito Constitucional', color:'#c084fc', cls:'disc-dcon' },
+  { id:'etica', name:'Ética no Serviço Público', color:'#4ade80', cls:'disc-etica' },
+  { id:'info', name:'Noções de Informática', color:'#fbbf24', cls:'disc-info' },
+  { id:'com', name:'Comunicação Social / Jornalismo', color:'#2dd4bf', cls:'disc-com' },
+  { id:'rlog', name:'Raciocínio Lógico e Matemático', color:'#f472b6', cls:'disc-rlog' },
+];
+
+const ALL_TOPICS = {
+  port: [
+    'Interpretação de texto','Ortografia e acentuação','Classes de palavras',
+    'Sintaxe: sujeito e predicado','Concordância verbal e nominal',
+    'Regência verbal e nominal','Crase','Pontuação',
+    'Coesão e coerência textual','Redação oficial'
+  ],
+  dadm: [
+    'Princípios da Adm. Pública (LIMPE)','Poderes administrativos','Atos administrativos',
+    'Licitações e contratos (Lei 14.133/21)','Agentes públicos: conceito e espécies',
+    'Regime jurídico dos servidores (Lei 8.112/90)','Processo administrativo (Lei 9.784/99)',
+    'Controle da Administração Pública','Responsabilidade civil do Estado',
+    'Improbidade administrativa (Lei 8.429/92)'
+  ],
+  dcon: [
+    'Princípios fundamentais (arts. 1º–4º)','Direitos e garantias fundamentais (arts. 5º–17)',
+    'Organização do Estado e dos Poderes','Poder Legislativo: estrutura e funções',
+    'Processo legislativo','Poder Executivo','Poder Judiciário',
+    'Funções essenciais à Justiça (MP, AGU, DP)','Ordem econômica e social',
+    'Controle de constitucionalidade'
+  ],
+  etica: [
+    'Ética, moral e valores — conceitos gerais',
+    'Código de Ética dos Servidores (Decreto 1.171/94)',
+    'Deveres e proibições do servidor (Lei 8.112/90)','Acumulação de cargos',
+    'Responsabilidade do servidor: civil, penal, administrativa',
+    'Processo administrativo disciplinar (PAD)',
+    'Lei de acesso à informação (Lei 12.527/11)',
+    'LGPD aplicada ao setor público (Lei 13.709/18)'
+  ],
+  info: [
+    'Sistemas operacionais (Windows e Linux básico)','Microsoft Word / LibreOffice Writer',
+    'Microsoft Excel / LibreOffice Calc','Microsoft PowerPoint / Impress',
+    'Navegadores e internet','Correio eletrônico e boas práticas',
+    'Segurança da informação','Redes de computadores','Armazenamento em nuvem'
+  ],
+  com: [
+    'Teorias da comunicação','História do jornalismo no Brasil e no mundo',
+    'Gêneros jornalísticos','Técnicas de redação jornalística (pirâmide invertida)',
+    'Veículos de comunicação: rádio, TV, impresso, digital',
+    'Assessoria de imprensa e comunicação institucional',
+    'Ética no jornalismo','Comunicação pública e governamental',
+    'Mídia digital e jornalismo online','Publicidade, propaganda e relações públicas'
+  ],
+  rlog: [
+    'Lógica proposicional (conectivos, tabela-verdade)',
+    'Lógica de argumentação (premissas e conclusões)',
+    'Lógica de predicados e quantificadores',
+    'Silogismos e inferências',
+    'Conjuntos (operações, diagramas de Venn)',
+    'Sequências e progressões (PA e PG)',
+    'Porcentagem e juros simples',
+    'Regra de três simples e composta',
+    'Razão e proporção',
+    'Probabilidade básica',
+    'Estatística básica (média, mediana, moda)',
+    'Geometria plana (áreas e perímetros)',
+    'Raciocínio lógico espacial e visual',
+    'Problemas de contagem e análise combinatória',
+  ]
+};
+
+const STATUS_LIST = ['a estudar','assistindo aula','fazendo flashcards','resolvendo questões','revisando','concluído'];
+const STATUS_DOT = { 'a estudar':'s-pendente','assistindo aula':'s-assistindo','fazendo flashcards':'s-flashcards','resolvendo questões':'s-questoes','revisando':'s-revisando','concluído':'s-concluido' };
+
+// Storage helpers
+const S = {
+  get: k => { try { return JSON.parse(localStorage.getItem('rc_'+k)); } catch { return null; } },
+  set: (k,v) => localStorage.setItem('rc_'+k, JSON.stringify(v)),
+};
+
+// Initialize tracker state
+function initTracker() {
+  let t = S.get('tracker') || {};
+  let changed = false;
+  for (const [discId, topics] of Object.entries(ALL_TOPICS)) {
+    if (!t[discId]) { t[discId] = {}; changed = true; }
+    for (const topic of topics) {
+      if (!t[discId][topic]) { t[discId][topic] = { status: 'a estudar', concluido_em: null }; changed = true; }
+    }
+  }
+  if (changed) S.set('tracker', t);
+  return t;
+}
+
+function getTracker() { return S.get('tracker') || initTracker(); }
+function saveTracker(t) { S.set('tracker', t); updateSidebar(); }
+
+function getSessoes() { return S.get('sessoes') || []; }
+function getFlashcards() { return S.get('flashcards') || []; }
+function getQuestoes() { return S.get('questoes') || []; }
+function getEventos() { return S.get('eventos') || []; }
+function getJornada() { return S.get('jornada') || []; }
+function getNotas() { return S.get('notas') || []; }
+function getRevisoes() { return S.get('revisoes') || {}; }
+
+// ══════════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════════
+let currentPage = 'dashboard';
+function goTo(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => {
+    if (n.getAttribute('onclick') && n.getAttribute('onclick').includes("'"+page+"'")) n.classList.add('active');
+  });
+  currentPage = page;
+  renderPage(page);
+}
+
+function renderPage(page) {
+  if (page === 'dashboard') renderDashboard();
+  if (page === 'tracker') renderTracker();
+  if (page === 'revisao') renderRevisao('pendentes');
+  if (page === 'flashcards') renderFcTab('revisar');
+  if (page === 'caderno') renderCaderno();
+  if (page === 'calendario') renderCalendario();
+  if (page === 'horas') renderHoras();
+  if (page === 'questoes') renderQuestoes();
+  if (page === 'jornada') renderJornada();
+}
+
+// ══════════════════════════════════════════════
+// MODALS
+// ══════════════════════════════════════════════
+function openModal(id) {
+  // Pre-fill dates
+  const today = new Date().toISOString().slice(0,10);
+  const dateInputs = { 'modal-sessao':'s-data', 'modal-questao':'q-data', 'modal-evento':'ev-data' };
+  if (dateInputs[id]) document.getElementById(dateInputs[id]).value = today;
+  document.getElementById(id).classList.add('open');
+}
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+// Close on overlay click
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
+});
+
+// ══════════════════════════════════════════════
+// SAVE FUNCTIONS
+// ══════════════════════════════════════════════
+function saveSessao() {
+  const data = document.getElementById('s-data').value;
+  const disc = document.getElementById('s-disc').value;
+  const topico = document.getElementById('s-topico').value;
+  const duracao = parseInt(document.getElementById('s-duracao').value);
+  const obs = document.getElementById('s-obs').value;
+  if (!data || !disc || !duracao) return alert('Preencha data, disciplina e duração.');
+  const sessoes = getSessoes();
+  sessoes.push({ id: Date.now(), data, disc, topico, duracao, obs });
+  S.set('sessoes', sessoes);
+  closeModal('modal-sessao');
+  ['s-topico','s-duracao','s-obs'].forEach(id => document.getElementById(id).value = '');
+  if (currentPage === 'horas' || currentPage === 'dashboard') renderPage(currentPage);
+}
+
+function saveFlashcard() {
+  const disc = document.getElementById('fc-disc').value;
+  const frente = document.getElementById('fc-frente').value.trim();
+  const verso = document.getElementById('fc-verso').value.trim();
+  const tags = document.getElementById('fc-tags').value.trim();
+  if (!frente || !verso) return alert('Preencha frente e verso.');
+  const cards = getFlashcards();
+  cards.push({ id: Date.now(), disc, frente, verso, tags, criado: new Date().toISOString(), proxima_rev: new Date().toISOString(), nivel: 0 });
+  S.set('flashcards', cards);
+  closeModal('modal-flashcard');
+  ['fc-frente','fc-verso','fc-tags'].forEach(id => document.getElementById(id).value = '');
+  if (currentPage === 'flashcards') renderPage('flashcards');
+  updateSidebar();
+}
+
+function saveQuestao() {
+  const data = document.getElementById('q-data').value;
+  const disc = document.getElementById('q-disc').value;
+  const topico = document.getElementById('q-topico').value;
+  const total = parseInt(document.getElementById('q-total-inp').value);
+  const certas = parseInt(document.getElementById('q-certas-inp').value);
+  const erros = document.getElementById('q-erro-desc').value.trim();
+  if (!data || !disc || !total || certas === undefined || isNaN(certas)) return alert('Preencha os campos obrigatórios.');
+  if (certas > total) return alert('Certas não pode ser maior que o total.');
+  const questoes = getQuestoes();
+  questoes.push({ id: Date.now(), data, disc, topico, total, certas, erradas: total - certas, erros });
+  S.set('questoes', questoes);
+  closeModal('modal-questao');
+  ['q-topico','q-total-inp','q-certas-inp','q-erro-desc'].forEach(id => document.getElementById(id).value = '');
+  if (currentPage === 'questoes' || currentPage === 'dashboard') renderPage(currentPage);
+}
+
+function saveEvento() {
+  const data = document.getElementById('ev-data').value;
+  const tipo = document.getElementById('ev-tipo').value;
+  const desc = document.getElementById('ev-desc').value.trim();
+  if (!data || !desc) return alert('Preencha data e descrição.');
+  const eventos = getEventos();
+  eventos.push({ id: Date.now(), data, tipo, desc });
+  S.set('eventos', eventos);
+  closeModal('modal-evento');
+  document.getElementById('ev-desc').value = '';
+  if (currentPage === 'calendario') renderPage('calendario');
+}
+
+function saveJornada() {
+  const mood = document.getElementById('j-mood').value;
+  const estudou = document.getElementById('j-estudou').value.trim();
+  const texto = document.getElementById('j-texto').value.trim();
+  if (!texto) return alert('Escreva algo sobre seu dia.');
+  const j = getJornada();
+  j.unshift({ id: Date.now(), data: new Date().toISOString(), mood, estudou, texto });
+  S.set('jornada', j);
+  closeModal('modal-jornada');
+  ['j-estudou','j-texto'].forEach(id => document.getElementById(id).value = '');
+  if (currentPage === 'jornada' || currentPage === 'dashboard') renderPage(currentPage);
+}
+
+function saveNota() {
+  const titulo = document.getElementById('nota-titulo').value.trim();
+  const disc = document.getElementById('nota-disc').value;
+  const texto = document.getElementById('nota-texto').value.trim();
+  const editId = document.getElementById('nota-editing-id').value;
+  if (!titulo || !texto) return alert('Preencha título e conteúdo.');
+  const notas = getNotas();
+  if (editId) {
+    const idx = notas.findIndex(n => n.id == editId);
+    if (idx !== -1) { notas[idx] = { ...notas[idx], titulo, disc, texto, atualizado: new Date().toISOString() }; }
+  } else {
+    notas.unshift({ id: Date.now(), titulo, disc, texto, criado: new Date().toISOString(), atualizado: new Date().toISOString() });
+  }
+  S.set('notas', notas);
+  closeModal('modal-nota');
+  document.getElementById('nota-editing-id').value = '';
+  if (currentPage === 'caderno') renderCaderno();
+}
+
+// ══════════════════════════════════════════════
+// DASHBOARD
+// ══════════════════════════════════════════════
+function renderDashboard() {
+  const tracker = getTracker();
+  const sessoes = getSessoes();
+  const questoes = getQuestoes();
+  const cards = getFlashcards();
+  const jornada = getJornada();
+
+  // Greeting
+  const h = new Date().getHours();
+  const greet = h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
+  document.getElementById('dash-greeting').textContent = `${greet}! Aqui está seu resumo de hoje.`;
+
+  // Stats
+  let totalTopics = 0, concluidos = 0;
+  for (const [discId, topics] of Object.entries(tracker)) {
+    for (const [t, v] of Object.entries(topics)) {
+      totalTopics++;
+      if (v.status === 'concluído') concluidos++;
+    }
+  }
+  document.getElementById('stat-concluidos').textContent = concluidos;
+  document.getElementById('stat-total-top').textContent = `de ${totalTopics} tópicos`;
+
+  const totalMin = sessoes.reduce((a,s) => a + (s.duracao||0), 0);
+  document.getElementById('stat-horas').textContent = formatH(totalMin);
+
+  const totalQ = questoes.reduce((a,q) => a + q.total, 0);
+  const certasQ = questoes.reduce((a,q) => a + q.certas, 0);
+  document.getElementById('stat-questoes').textContent = totalQ;
+  document.getElementById('stat-acerto').textContent = totalQ > 0 ? Math.round(certasQ/totalQ*100) + '% aproveitamento' : '— aproveitamento';
+  document.getElementById('stat-cards').textContent = cards.length;
+
+  const hoje = new Date().toISOString().slice(0,10);
+  const revHoje = cards.filter(c => c.proxima_rev && c.proxima_rev.slice(0,10) <= hoje).length;
+  document.getElementById('stat-rev-hoje').textContent = `${revHoje} para revisar hoje`;
+
+  // Progress por disciplina
+  const el = document.getElementById('disc-progress-list');
+  el.innerHTML = '';
+  for (const disc of DISCIPLINES) {
+    const topics = tracker[disc.id] || {};
+    const tot = Object.keys(topics).length;
+    const done = Object.values(topics).filter(v => v.status === 'concluído').length;
+    const pct = tot > 0 ? Math.round(done/tot*100) : 0;
+    el.innerHTML += `
+      <div style="margin-bottom:12px;">
+        <div class="flex-between" style="margin-bottom:4px;">
+          <span style="font-size:12px;color:${disc.color};font-weight:500;">${disc.name}</span>
+          <span style="font-size:11px;color:var(--text3);">${done}/${tot}</span>
+        </div>
+        <div class="prog-bar"><div class="prog-fill" style="width:${pct}%;background:${disc.color};"></div></div>
+      </div>`;
+  }
+
+  // Próximas revisões
+  renderDashRevisoes();
+
+  // Horas últimos 7 dias
+  renderDashHoras(sessoes);
+
+  // Jornada
+  const jEl = document.getElementById('dash-jornada-preview');
+  if (jornada.length === 0) {
+    jEl.innerHTML = '<div class="empty" style="padding:20px;"><div class="empty-icon">✦</div><div class="empty-text">Nenhuma entrada ainda</div></div>';
+  } else {
+    jEl.innerHTML = jornada.slice(0,2).map(j => `
+      <div class="journal-entry" style="margin-bottom:8px;">
+        <div class="journal-mood">${j.mood}</div>
+        <div class="journal-date">${fmtDate(j.data)}</div>
+        ${j.estudou ? `<div style="font-size:12px;color:var(--accent2);margin-bottom:4px;">${j.estudou}</div>` : ''}
+        <div class="journal-text" style="font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${j.texto}</div>
+      </div>`).join('');
+  }
+}
+
+function renderDashRevisoes() {
+  const tracker = getTracker();
+  const revisoes = getRevisoes();
+  const hoje = new Date();
+  const items = [];
+
+  for (const disc of DISCIPLINES) {
+    const topics = tracker[disc.id] || {};
+    for (const [topico, data] of Object.entries(topics)) {
+      if (data.status === 'concluído' && data.concluido_em) {
+        const rev = revisoes[disc.id+'::'+topico] || { r1:null, r2:null, r3:null, r4:null };
+        const concData = new Date(data.concluido_em);
+        const intervals = [1, 7, 21, 60];
+        const keys = ['r1','r2','r3','r4'];
+        for (let i = 0; i < 4; i++) {
+          if (!rev[keys[i]]) {
+            const dueDate = new Date(concData);
+            dueDate.setDate(dueDate.getDate() + intervals[i]);
+            const diff = Math.ceil((dueDate - hoje) / 86400000);
+            items.push({ disc: disc.name, color: disc.color, topico, rev: i+1, diff, key: disc.id+'::'+topico, rkey: keys[i] });
+            break;
+          }
+        }
+      }
+    }
+  }
+
+  items.sort((a,b) => a.diff - b.diff);
+  document.getElementById('badge-rev-count').textContent = items.filter(i => i.diff <= 0).length + ' pendentes';
+
+  const el = document.getElementById('dash-revisoes');
+  if (items.length === 0) {
+    el.innerHTML = '<div style="font-size:13px;color:var(--text3);text-align:center;padding:20px;">Nenhuma revisão pendente</div>';
+    return;
+  }
+  el.innerHTML = items.slice(0,6).map(item => {
+    const urgente = item.diff <= 0;
+    const cls = item.diff <= 0 ? 'urgent' : item.diff <= 3 ? '' : 'ok';
+    const label = item.diff <= 0 ? 'HOJE' : item.diff === 1 ? 'amanhã' : `em ${item.diff}d`;
+    return `
+      <div class="rev-item">
+        <div class="rev-days ${cls}">${label}</div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:12px;font-weight:500;color:${item.color};">${item.disc}</div>
+          <div style="font-size:11px;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.topico} — ${item.rev}ª revisão</div>
+        </div>
+        ${urgente ? `<button class="btn btn-ghost btn-sm" onclick="marcarRevisao('${item.key}','${item.rkey}')">✓</button>` : ''}
+      </div>`;
+  }).join('');
+}
+
+function marcarRevisao(key, rkey) {
+  const rev = getRevisoes();
+  if (!rev[key]) rev[key] = {};
+  rev[key][rkey] = new Date().toISOString();
+  S.set('revisoes', rev);
+  renderDashboard();
+  if (currentPage === 'revisao') renderRevisao();
+}
+
+function renderDashHoras(sessoes) {
+  const days = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+    days.push(d.toISOString().slice(0,10));
+  }
+  const vals = days.map(d => sessoes.filter(s => s.data === d).reduce((a,s) => a + s.duracao, 0));
+  const maxVal = Math.max(...vals, 1);
+  const chartEl = document.getElementById('dash-horas-chart');
+  const labelsEl = document.getElementById('dash-horas-labels');
+  chartEl.innerHTML = '';
+  labelsEl.innerHTML = '';
+  const dayNames = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+  days.forEach((d,i) => {
+    const pct = Math.round(vals[i]/maxVal*100);
+    const dn = new Date(d+'T12:00:00');
+    chartEl.innerHTML += `<div class="bar-col"><div class="bar-val">${vals[i]>0?formatH(vals[i]):''}</div><div class="bar" style="height:${pct}%;min-height:${vals[i]>0?4:0}px;"></div></div>`;
+    labelsEl.innerHTML += `<div style="flex:1;text-align:center;font-size:9px;color:var(--text3);">${dayNames[dn.getDay()]}</div>`;
+  });
+}
+
+// ══════════════════════════════════════════════
+// TRACKER
+// ══════════════════════════════════════════════
+function renderTracker() {
+  const tracker = getTracker();
+  const filter = document.getElementById('tracker-filter').value;
+  const container = document.getElementById('tracker-container');
+  container.innerHTML = '';
+
+  for (const disc of DISCIPLINES) {
+    const topics = tracker[disc.id] || {};
+    let rows = Object.entries(topics);
+    if (filter !== 'all') rows = rows.filter(([,v]) => v.status === filter);
+    if (rows.length === 0 && filter !== 'all') continue;
+
+    const tot = Object.keys(topics).length;
+    const done = Object.values(topics).filter(v => v.status === 'concluído').length;
+    const pct = tot > 0 ? Math.round(done/tot*100) : 0;
+
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.style.marginBottom = '16px';
+    card.innerHTML = `
+      <div class="flex-between mb12">
+        <div>
+          <span style="font-family:'Syne',sans-serif;font-size:14px;font-weight:600;color:${disc.color};">${disc.name}</span>
+          <span style="font-size:11px;color:var(--text3);margin-left:8px;">${done}/${tot} concluídos</span>
+        </div>
+        <span style="font-size:12px;color:var(--text2);">${pct}%</span>
+      </div>
+      <div class="prog-bar mb12" style="height:4px;"><div class="prog-fill" style="width:${pct}%;background:${disc.color};"></div></div>
+      <table class="tbl">
+        <thead><tr><th>Tópico</th><th style="width:200px;">Status</th><th style="width:120px;">Concluído em</th></tr></thead>
+        <tbody>${rows.map(([topico, data]) => `
+          <tr>
+            <td class="bold">${topico}</td>
+            <td>
+              <select class="status-sel" style="background:var(--bg3);border:1px solid var(--border2);border-radius:6px;padding:4px 8px;font-size:12px;color:var(--text);width:100%;"
+                onchange="updateTopicStatus('${disc.id}','${topico.replace(/'/g,"\\'")}',this.value)">
+                ${STATUS_LIST.map(s => `<option value="${s}" ${data.status===s?'selected':''}>${s}</option>`).join('')}
+              </select>
+            </td>
+            <td style="font-size:11px;color:var(--text3);">${data.concluido_em ? fmtDate(data.concluido_em) : '—'}</td>
+          </tr>`).join('')}
+        </tbody>
+      </table>`;
+    container.appendChild(card);
+  }
+}
+
+function updateTopicStatus(discId, topico, status) {
+  const tracker = getTracker();
+  if (!tracker[discId][topico]) tracker[discId][topico] = {};
+  tracker[discId][topico].status = status;
+  if (status === 'concluído') tracker[discId][topico].concluido_em = new Date().toISOString();
+  saveTracker(tracker);
+}
+
+// ══════════════════════════════════════════════
+// EDITOR DE TÓPICOS
+// ══════════════════════════════════════════════
+function openModalTopicos() {
+  const sel = document.getElementById('mt-disc');
+  sel.innerHTML = DISCIPLINES.map(d => `<option value="${d.id}">${d.name}</option>`).join('');
+  renderModalTopicos();
+  openModal('modal-topicos');
+}
+
+function renderModalTopicos() {
+  const discId = document.getElementById('mt-disc').value;
+  const tracker = getTracker();
+  const topics = Object.keys(tracker[discId] || {});
+  const disc = DISCIPLINES.find(d => d.id === discId);
+  const list = document.getElementById('mt-list');
+
+  if (topics.length === 0) {
+    list.innerHTML = '<div style="font-size:13px;color:var(--text3);padding:12px 0;">Nenhum tópico cadastrado.</div>';
+    return;
+  }
+
+  list.innerHTML = topics.map((t, i) => {
+    const st = tracker[discId][t].status;
+    const dotCls = {'a estudar':'s-pendente','assistindo aula':'s-assistindo','fazendo flashcards':'s-flashcards','resolvendo questões':'s-questoes','revisando':'s-revisando','concluído':'s-concluido'}[st] || 's-pendente';
+    return `
+    <div id="mt-row-${i}" draggable="true"
+      ondragstart="mtDragStart(${i})" ondragover="mtDragOver(event,${i})" ondrop="mtDrop(event,'${discId}')"
+      style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;border:1px solid var(--border);margin-bottom:5px;background:var(--bg3);cursor:grab;">
+      <span style="color:var(--text3);font-size:12px;cursor:grab;">⠿</span>
+      <span class="status-dot ${dotCls}"></span>
+      <span id="mt-label-${i}" style="flex:1;font-size:13px;color:var(--text);"
+        ondblclick="startRenaming(${i},'${discId}',this)">${t}</span>
+      <button class="del-btn" onclick="removeTopic('${discId}','${t.replace(/'/g, "\'")}')">✕</button>
+    </div>`;
+  }).join('');
+}
+
+let mtDragIdx = null;
+function mtDragStart(i) { mtDragIdx = i; }
+function mtDragOver(e, i) { e.preventDefault(); }
+function mtDrop(e, discId) {
+  e.preventDefault();
+  const toIdx = parseInt(e.currentTarget.id.replace('mt-row-',''));
+  if (mtDragIdx === null || mtDragIdx === toIdx) return;
+  const tracker = getTracker();
+  const keys = Object.keys(tracker[discId]);
+  const moved = keys.splice(mtDragIdx, 1)[0];
+  keys.splice(toIdx, 0, moved);
+  const reordered = {};
+  keys.forEach(k => { reordered[k] = tracker[discId][k]; });
+  tracker[discId] = reordered;
+  saveTracker(tracker);
+  renderModalTopicos();
+  mtDragIdx = null;
+}
+
+function startRenaming(i, discId, el) {
+  const original = el.textContent;
+  el.contentEditable = 'true';
+  el.style.background = 'var(--bg4)';
+  el.style.borderRadius = '4px';
+  el.style.padding = '2px 6px';
+  el.focus();
+  const range = document.createRange();
+  range.selectNodeContents(el);
+  window.getSelection().removeAllRanges();
+  window.getSelection().addRange(range);
+  el.onblur = () => finishRenaming(el, discId, original);
+  el.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); el.blur(); } if (e.key === 'Escape') { el.textContent = original; el.blur(); } };
+}
+
+function finishRenaming(el, discId, original) {
+  el.contentEditable = 'false';
+  el.style.background = '';
+  el.style.padding = '';
+  const newName = el.textContent.trim();
+  if (!newName || newName === original) { el.textContent = original; return; }
+  const tracker = getTracker();
+  const keys = Object.keys(tracker[discId]);
+  if (keys.includes(newName)) { alert('Já existe um tópico com esse nome.'); el.textContent = original; return; }
+  const reordered = {};
+  keys.forEach(k => {
+    if (k === original) reordered[newName] = tracker[discId][k];
+    else reordered[k] = tracker[discId][k];
+  });
+  tracker[discId] = reordered;
+  saveTracker(tracker);
+  renderTracker();
+}
+
+function removeTopic(discId, topico) {
+  const tracker = getTracker();
+  if (!confirm(`Remover "${topico}"? O status salvo será perdido.`)) return;
+  delete tracker[discId][topico];
+  saveTracker(tracker);
+  renderModalTopicos();
+  renderTracker();
+}
+
+function addTopico() {
+  const name = document.getElementById('mt-new').value.trim();
+  const discId = document.getElementById('mt-disc').value;
+  if (!name) return;
+  const tracker = getTracker();
+  if (tracker[discId][name]) { alert('Esse tópico já existe.'); return; }
+  tracker[discId][name] = { status: 'a estudar', concluido_em: null };
+  saveTracker(tracker);
+  document.getElementById('mt-new').value = '';
+  renderModalTopicos();
+  renderTracker();
+}
+
+// ══════════════════════════════════════════════
+// REVISÃO
+// ══════════════════════════════════════════════
+let revTab = 'pendentes';
+function switchRevTab(tab, btn) {
+  revTab = tab;
+  document.querySelectorAll('#page-revisao .tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderRevisao(tab);
+}
+
+function renderRevisao(tab) {
+  tab = tab || revTab;
+  const tracker = getTracker();
+  const revisoes = getRevisoes();
+  const hoje = new Date();
+  const el = document.getElementById('rev-content');
+  el.innerHTML = '';
+
+  const intervals = [1, 7, 21, 60];
+  const keys = ['r1','r2','r3','r4'];
+  const items = [];
+
+  for (const disc of DISCIPLINES) {
+    const topics = tracker[disc.id] || {};
+    for (const [topico, data] of Object.entries(topics)) {
+      const revKey = disc.id+'::'+topico;
+      const rev = revisoes[revKey] || {};
+      if (tab === 'todos' || (tab === 'concluidos' && data.status === 'concluído') || tab === 'pendentes') {
+        items.push({ disc, topico, data, rev, revKey });
+      }
+    }
+  }
+
+  for (const disc of DISCIPLINES) {
+    const discItems = items.filter(i => i.disc.id === disc.id);
+    if (discItems.length === 0) continue;
+
+    const section = document.createElement('div');
+    section.className = 'card';
+    section.style.marginBottom = '16px';
+
+    let rows = '';
+    let hasRows = false;
+    for (const item of discItems) {
+      if (item.data.status !== 'concluído') {
+        if (tab === 'pendentes') continue;
+        rows += `<tr><td class="bold">${item.topico}</td><td colspan="4" style="color:var(--text3);font-size:12px;">Não concluído ainda</td></tr>`;
+        hasRows = true;
+        continue;
+      }
+      const concData = new Date(item.data.concluido_em);
+      let rowCols = '';
+      let hasPending = false;
+      for (let i = 0; i < 4; i++) {
+        const done = !!item.rev[keys[i]];
+        const dueDate = new Date(concData);
+        dueDate.setDate(dueDate.getDate() + intervals[i]);
+        const diff = Math.ceil((dueDate - hoje) / 86400000);
+        if (done) {
+          rowCols += `<td style="text-align:center;"><span class="badge badge-green">✓ ${fmtDate(item.rev[keys[i]])}</span></td>`;
+        } else if (!hasPending && diff <= 3) {
+          hasPending = true;
+          const urgent = diff <= 0;
+          rowCols += `<td style="text-align:center;"><button class="btn btn-ghost btn-sm" style="font-size:11px;${urgent?'border-color:var(--amber);color:var(--amber);':''}" onclick="marcarRevisao('${item.revKey}','${keys[i]}')">
+            ${urgent ? '⚡ Fazer agora' : `em ${diff}d`}</button></td>`;
+        } else if (!hasPending) {
+          rowCols += `<td style="text-align:center;color:var(--text3);font-size:11px;">em ${diff}d</td>`;
+        } else {
+          rowCols += `<td style="text-align:center;color:var(--text3);font-size:11px;">—</td>`;
+        }
+      }
+      if (tab === 'pendentes' && !items.find(x => x.revKey === item.revKey && Object.keys(item.rev).length < 4)) {
+        const allDone = keys.every(k => item.rev[k]);
+        if (allDone) continue;
+      }
+      rows += `<tr><td class="bold">${item.topico}</td>${rowCols}</tr>`;
+      hasRows = true;
+    }
+
+    if (!hasRows) continue;
+    section.innerHTML = `
+      <div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:600;color:${disc.color};margin-bottom:14px;">${disc.name}</div>
+      <table class="tbl">
+        <thead><tr><th>Tópico</th><th style="text-align:center;">R1 (1d)</th><th style="text-align:center;">R2 (7d)</th><th style="text-align:center;">R3 (21d)</th><th style="text-align:center;">R4 (60d)</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>`;
+    el.appendChild(section);
+  }
+  if (el.innerHTML === '') el.innerHTML = '<div class="empty"><div class="empty-icon">↺</div><div class="empty-text">Nenhum item para mostrar</div></div>';
+}
+
+// ══════════════════════════════════════════════
+// FLASHCARDS
+// ══════════════════════════════════════════════
+let fcTab = 'revisar';
+let fcIndex = 0;
+let fcReviewList = [];
+let fcFlipped = false;
+
+function switchFcTab(tab, btn) {
+  fcTab = tab;
+  document.querySelectorAll('#page-flashcards .tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderFcTab(tab);
+}
+
+function renderFcTab(tab) {
+  fcTab = tab || fcTab;
+  const el = document.getElementById('fc-content');
+  const cards = getFlashcards();
+  const hoje = new Date().toISOString().slice(0,10);
+
+  if (fcTab === 'revisar') {
+    fcReviewList = cards.filter(c => !c.proxima_rev || c.proxima_rev.slice(0,10) <= hoje);
+    fcIndex = 0;
+    renderFcRevisar();
+  } else if (fcTab === 'todos') {
+    if (cards.length === 0) { el.innerHTML = '<div class="empty"><div class="empty-icon">◈</div><div class="empty-text">Nenhum card criado ainda</div></div>'; return; }
+    let html = '';
+    for (const disc of DISCIPLINES) {
+      const discCards = cards.filter(c => c.disc === disc.name);
+      if (discCards.length === 0) continue;
+      html += `<div class="card" style="margin-bottom:14px;"><div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:600;color:${disc.color};margin-bottom:12px;">${disc.name} <span style="color:var(--text3);font-size:11px;font-family:'DM Sans'">(${discCards.length} cards)</span></div>
+        <table class="tbl"><thead><tr><th>Frente</th><th>Verso</th><th>Tags</th><th></th></tr></thead><tbody>`;
+      for (const c of discCards) {
+        html += `<tr><td class="bold" style="max-width:200px;">${c.frente}</td><td style="max-width:200px;color:var(--text2);">${c.verso}</td><td><span style="font-size:11px;color:var(--text3);">${c.tags||'—'}</span></td><td><button class="del-btn" onclick="deleteCard(${c.id})">✕</button></td></tr>`;
+      }
+      html += '</tbody></table></div>';
+    }
+    el.innerHTML = html;
+  } else if (fcTab === 'criar') {
+    el.innerHTML = `
+      <div class="card" style="max-width:520px;">
+        <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:600;margin-bottom:18px;">Criar novo flashcard</div>
+        <div class="form-group"><label class="form-label">Disciplina</label>
+          <select id="fc2-disc">${DISCIPLINES.map(d => `<option>${d.name}</option>`).join('')}</select></div>
+        <div class="form-group"><label class="form-label">Frente (pergunta)</label>
+          <textarea id="fc2-frente" placeholder="Defina o princípio da legalidade."></textarea></div>
+        <div class="form-group"><label class="form-label">Verso (resposta)</label>
+          <textarea id="fc2-verso" placeholder="A Adm. só pode fazer o que a lei autoriza..."></textarea></div>
+        <div class="form-group"><label class="form-label">Tags</label>
+          <input type="text" id="fc2-tags" placeholder="LIMPE, lei seca"></div>
+        <button class="btn btn-primary" onclick="saveFcFromTab()">Criar card</button>
+      </div>`;
+  }
+}
+
+function saveFcFromTab() {
+  const disc = document.getElementById('fc2-disc').value;
+  const frente = document.getElementById('fc2-frente').value.trim();
+  const verso = document.getElementById('fc2-verso').value.trim();
+  const tags = document.getElementById('fc2-tags').value.trim();
+  if (!frente || !verso) return alert('Preencha frente e verso.');
+  const cards = getFlashcards();
+  cards.push({ id: Date.now(), disc, frente, verso, tags, criado: new Date().toISOString(), proxima_rev: new Date().toISOString(), nivel: 0 });
+  S.set('flashcards', cards);
+  ['fc2-frente','fc2-verso','fc2-tags'].forEach(id => document.getElementById(id).value = '');
+  updateSidebar();
+  renderFcTab('criar');
+  alert('Card criado!');
+}
+
+function renderFcRevisar() {
+  const el = document.getElementById('fc-content');
+  if (fcReviewList.length === 0) {
+    el.innerHTML = '<div class="empty"><div class="empty-icon">◈</div><div class="empty-text">Nenhum card para revisar hoje! Volte amanhã.</div></div>';
+    return;
+  }
+  const card = fcReviewList[fcIndex];
+  el.innerHTML = `
+    <div style="max-width:540px;margin:0 auto;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+        <span style="font-size:12px;color:var(--text3);">Card ${fcIndex+1} de ${fcReviewList.length}</span>
+        <span style="font-size:12px;color:var(--accent2);">${card.disc}</span>
+      </div>
+      <div class="flashcard-wrap" onclick="flipCard()">
+        <div class="flashcard" id="fc-card">
+          <div class="fc-face">
+            <div style="font-size:10px;color:var(--text3);margin-bottom:12px;text-transform:uppercase;letter-spacing:.06em;">Pergunta</div>
+            <div style="font-size:15px;color:var(--text);font-weight:500;line-height:1.6;">${card.frente}</div>
+            ${card.tags ? `<div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:4px;">${card.tags.split(',').map(t=>`<span class="badge badge-purple">${t.trim()}</span>`).join('')}</div>` : ''}
+            <div class="fc-hint">Clique para ver a resposta</div>
+          </div>
+          <div class="fc-face fc-back">
+            <div style="font-size:10px;color:var(--accent2);margin-bottom:12px;text-transform:uppercase;letter-spacing:.06em;">Resposta</div>
+            <div style="font-size:15px;color:var(--text);line-height:1.6;">${card.verso}</div>
+            <div class="fc-hint">Avalie seu conhecimento abaixo</div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:20px;justify-content:center;" id="fc-actions">
+        <button class="btn btn-ghost" onclick="rateCard(${card.id},0)" style="flex:1;max-width:120px;">✗ Não lembrei</button>
+        <button class="btn btn-ghost" onclick="rateCard(${card.id},1)" style="flex:1;max-width:120px;">~ Parcial</button>
+        <button class="btn btn-primary" onclick="rateCard(${card.id},2)" style="flex:1;max-width:120px;">✓ Lembrei!</button>
+      </div>
+    </div>`;
+}
+
+function flipCard() {
+  const card = document.getElementById('fc-card');
+  if (card) card.classList.toggle('flipped');
+}
+
+function rateCard(id, rating) {
+  const cards = getFlashcards();
+  const idx = cards.findIndex(c => c.id === id);
+  if (idx === -1) return;
+  const intervals = [1, 3, 7];
+  const days = intervals[rating] || 7;
+  const next = new Date();
+  next.setDate(next.getDate() + days);
+  cards[idx].proxima_rev = next.toISOString();
+  cards[idx].nivel = Math.max(0, cards[idx].nivel + (rating - 0.5));
+  S.set('flashcards', cards);
+  fcIndex++;
+  if (fcIndex >= fcReviewList.length) {
+    document.getElementById('fc-content').innerHTML = '<div class="empty"><div class="empty-icon">🎉</div><div class="empty-text">Revisão concluída! Todos os cards de hoje foram revisados.</div></div>';
+  } else {
+    fcReviewList = getFlashcards().filter(c => !c.proxima_rev || c.proxima_rev.slice(0,new Date().toISOString().length) <= new Date().toISOString().slice(0,10));
+    renderFcRevisar();
+  }
+}
+
+function deleteCard(id) {
+  if (!confirm('Excluir este card?')) return;
+  S.set('flashcards', getFlashcards().filter(c => c.id !== id));
+  renderFcTab(fcTab);
+  updateSidebar();
+}
+
+// ══════════════════════════════════════════════
+// CADERNO
+// ══════════════════════════════════════════════
+function renderCaderno() {
+  const notas = getNotas();
+  const search = (document.getElementById('note-search')?.value || '').toLowerCase();
+  const discFilter = document.getElementById('note-filter-disc')?.value || '';
+  const filtered = notas.filter(n => {
+    const matchSearch = !search || n.titulo.toLowerCase().includes(search) || n.texto.toLowerCase().includes(search);
+    const matchDisc = !discFilter || n.disc === discFilter;
+    return matchSearch && matchDisc;
+  });
+  const el = document.getElementById('note-list');
+  if (filtered.length === 0) {
+    el.innerHTML = '<div class="empty"><div class="empty-icon">◻</div><div class="empty-text">Nenhuma nota encontrada</div></div>';
+    return;
+  }
+  el.innerHTML = filtered.map(n => `
+    <div class="note-card" onclick="openNoteView(${n.id})">
+      <div class="flex-between"><div class="note-title">${n.titulo}</div><button class="del-btn" onclick="event.stopPropagation();deleteNota(${n.id})">✕</button></div>
+      <div class="note-preview">${n.texto}</div>
+      <div class="note-meta">
+        <span style="color:${DISCIPLINES.find(d=>d.name===n.disc)?.color||'var(--text3)'};">${n.disc}</span>
+        <span>${fmtDate(n.atualizado)}</span>
+      </div>
+    </div>`).join('');
+}
+
+function openNoteEditor(nota) {
+  document.getElementById('modal-nota-title').textContent = nota ? 'Editar nota' : 'Nova nota';
+  document.getElementById('nota-titulo').value = nota?.titulo || '';
+  document.getElementById('nota-disc').value = nota?.disc || 'Geral';
+  document.getElementById('nota-texto').value = nota?.texto || '';
+  document.getElementById('nota-editing-id').value = nota?.id || '';
+  openModal('modal-nota');
+}
+
+function openNoteView(id) {
+  const nota = getNotas().find(n => n.id === id);
+  if (!nota) return;
+  const disc = DISCIPLINES.find(d => d.name === nota.disc);
+  const panel = document.getElementById('note-editor-content');
+  panel.innerHTML = `
+    <div style="width:100%;padding:20px;overflow-y:auto;height:100%;">
+      <div class="flex-between" style="margin-bottom:16px;">
+        <div>
+          <div style="font-size:16px;font-weight:500;color:var(--text);">${nota.titulo}</div>
+          <div style="font-size:11px;color:${disc?.color||'var(--text3)'};margin-top:3px;">${nota.disc}</div>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="openNoteEditor(${JSON.stringify(nota).replace(/"/g,'&quot;')})">Editar</button>
+      </div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.8;white-space:pre-wrap;">${nota.texto}</div>
+      <div style="font-size:11px;color:var(--text3);margin-top:20px;">Atualizado: ${fmtDate(nota.atualizado)}</div>
+    </div>`;
+  document.getElementById('note-editor-panel').querySelector('.card').style.overflow = 'auto';
+}
+
+function deleteNota(id) {
+  if (!confirm('Excluir esta nota?')) return;
+  S.set('notas', getNotas().filter(n => n.id !== id));
+  renderCaderno();
+  document.getElementById('note-editor-content').innerHTML = 'Selecione uma nota ou crie uma nova';
+}
+
+// ══════════════════════════════════════════════
+// CALENDÁRIO
+// ══════════════════════════════════════════════
+let calYear = new Date().getFullYear();
+let calMonth = new Date().getMonth();
+let calSelectedDate = null;
+
+function renderCalendario() {
+  const eventos = getEventos();
+  const sessoes = getSessoes();
+  const today = new Date();
+  const monthNames = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  document.getElementById('cal-month-label').textContent = `${monthNames[calMonth]} ${calYear}`;
+
+  const grid = document.getElementById('cal-grid');
+  grid.innerHTML = '';
+  ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].forEach(d => {
+    const el = document.createElement('div');
+    el.className = 'cal-day-name';
+    el.textContent = d;
+    grid.appendChild(el);
+  });
+
+  const firstDay = new Date(calYear, calMonth, 1).getDay();
+  const daysInMonth = new Date(calYear, calMonth+1, 0).getDate();
+  const prevDays = new Date(calYear, calMonth, 0).getDate();
+
+  for (let i = 0; i < firstDay; i++) {
+    const el = document.createElement('div');
+    el.className = 'cal-day other-month';
+    el.textContent = prevDays - firstDay + i + 1;
+    grid.appendChild(el);
+  }
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dateStr = `${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const el = document.createElement('div');
+    el.className = 'cal-day';
+    el.textContent = d;
+
+    const hasEv = eventos.some(e => e.data === dateStr);
+    const hasS = sessoes.some(s => s.data === dateStr);
+    if (hasS) el.classList.add('studied');
+    else if (hasEv) el.classList.add('planned');
+    if (hasEv || hasS) el.classList.add('has-event');
+
+    const isToday = today.getDate() === d && today.getMonth() === calMonth && today.getFullYear() === calYear;
+    if (isToday) el.classList.add('today');
+
+    el.onclick = () => selectCalDay(dateStr);
+    grid.appendChild(el);
+  }
+
+  // Upcoming
+  const upcoming = eventos
+    .filter(e => e.data >= new Date().toISOString().slice(0,10))
+    .sort((a,b) => a.data.localeCompare(b.data))
+    .slice(0,5);
+  const upEl = document.getElementById('cal-upcoming');
+  upEl.innerHTML = upcoming.length === 0 ? '<div style="font-size:12px;color:var(--text3);">Nenhum evento próximo</div>' :
+    upcoming.map(e => `
+      <div style="display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);">
+        <div style="font-size:11px;color:var(--text3);min-width:60px;">${fmtDateShort(e.data)}</div>
+        <div style="font-size:12px;color:var(--text);flex:1;">${e.desc}</div>
+        <button class="del-btn" onclick="deleteEvento(${e.id})">✕</button>
+      </div>`).join('');
+}
+
+function selectCalDay(dateStr) {
+  calSelectedDate = dateStr;
+  const [y,m,d] = dateStr.split('-');
+  const meses = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+  document.getElementById('cal-selected-date').textContent = parseInt(d) + ' de ' + meses[parseInt(m)-1] + ' de ' + y;
+  const eventos = getEventos().filter(e => e.data === dateStr);
+  const sessoes = getSessoes().filter(s => s.data === dateStr);
+  const el = document.getElementById('cal-day-events');
+  if (eventos.length === 0 && sessoes.length === 0) {
+    el.innerHTML = `<div style="font-size:12px;color:var(--text3);">Nenhum registro neste dia.</div>
+      <button class="btn btn-ghost btn-sm mt8" onclick="document.getElementById('ev-data').value='${dateStr}';openModal('modal-evento')">+ Adicionar evento</button>`;
+  } else {
+    el.innerHTML = sessoes.map(s => `
+      <div style="padding:8px 0;border-bottom:1px solid var(--border);">
+        <div style="font-size:11px;color:var(--green);">✓ Sessão estudada</div>
+        <div style="font-size:13px;color:var(--text);font-weight:500;">${s.disc}</div>
+        <div style="font-size:11px;color:var(--text3);">${s.topico||''} · ${formatH(s.duracao)}</div>
+      </div>`).join('') +
+    eventos.map(e => `
+      <div style="padding:8px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;">
+        <div>
+          <div style="font-size:11px;color:var(--accent2);">Evento: ${e.tipo}</div>
+          <div style="font-size:13px;color:var(--text);">${e.desc}</div>
+        </div>
+        <button class="del-btn" onclick="deleteEvento(${e.id})">✕</button>
+      </div>`).join('');
+  }
+}
+
+function calPrev() { calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; } renderCalendario(); }
+function calNext() { calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } renderCalendario(); }
+function deleteEvento(id) { S.set('eventos', getEventos().filter(e => e.id !== id)); renderCalendario(); }
+
+// ══════════════════════════════════════════════
+// HORAS
+// ══════════════════════════════════════════════
+function renderHoras() {
+  const sessoes = getSessoes().sort((a,b) => b.data.localeCompare(a.data));
+  const hoje = new Date();
+  const semStart = new Date(hoje); semStart.setDate(hoje.getDate() - hoje.getDay());
+  const mesStart = new Date(hoje.getFullYear(), hoje.getMonth(), 1);
+
+  const total = sessoes.reduce((a,s) => a + s.duracao, 0);
+  const semana = sessoes.filter(s => s.data >= semStart.toISOString().slice(0,10)).reduce((a,s) => a + s.duracao, 0);
+  const mes = sessoes.filter(s => s.data >= mesStart.toISOString().slice(0,10)).reduce((a,s) => a + s.duracao, 0);
+
+  const thirtyAgo = new Date(hoje); thirtyAgo.setDate(hoje.getDate() - 30);
+  const last30 = sessoes.filter(s => s.data >= thirtyAgo.toISOString().slice(0,10));
+  const media = last30.length > 0 ? last30.reduce((a,s) => a + s.duracao, 0) / 30 : 0;
+
+  document.getElementById('h-total').textContent = formatH(total);
+  document.getElementById('h-semana').textContent = formatH(semana);
+  document.getElementById('h-mes').textContent = formatH(mes);
+  document.getElementById('h-media').textContent = formatH(Math.round(media));
+
+  // Weekly chart (últimas 8 semanas)
+  const weeks = [];
+  for (let i = 7; i >= 0; i--) {
+    const wEnd = new Date(hoje); wEnd.setDate(hoje.getDate() - i * 7);
+    const wStart = new Date(wEnd); wStart.setDate(wEnd.getDate() - 6);
+    const wTotal = sessoes.filter(s => s.data >= wStart.toISOString().slice(0,10) && s.data <= wEnd.toISOString().slice(0,10)).reduce((a,s) => a+s.duracao, 0);
+    weeks.push({ label: `S${8-i}`, val: wTotal });
+  }
+  const maxW = Math.max(...weeks.map(w => w.val), 1);
+  document.getElementById('h-weekly-chart').innerHTML = weeks.map(w => `<div class="bar-col"><div class="bar-val" style="font-size:9px;">${w.val>0?formatH(w.val):''}</div><div class="bar" style="height:${Math.round(w.val/maxW*100)}%;min-height:${w.val>0?3:0}px;"></div></div>`).join('');
+  document.getElementById('h-weekly-labels').innerHTML = weeks.map(w => `<div style="flex:1;text-align:center;font-size:9px;color:var(--text3);">${w.label}</div>`).join('');
+
+  // By disc
+  const byDisc = document.getElementById('h-by-disc');
+  byDisc.innerHTML = '';
+  const totalAll = total || 1;
+  for (const disc of DISCIPLINES) {
+    const mins = sessoes.filter(s => s.disc === disc.name).reduce((a,s) => a+s.duracao, 0);
+    const pct = Math.round(mins/totalAll*100);
+    if (mins === 0 && total > 0) continue;
+    byDisc.innerHTML += `
+      <div style="margin-bottom:10px;">
+        <div class="flex-between" style="margin-bottom:3px;">
+          <span style="font-size:12px;color:${disc.color};">${disc.name}</span>
+          <span style="font-size:11px;color:var(--text3);">${formatH(mins)} (${pct}%)</span>
+        </div>
+        <div class="prog-bar" style="height:4px;"><div class="prog-fill" style="width:${pct}%;background:${disc.color};"></div></div>
+      </div>`;
+  }
+  if (total === 0) byDisc.innerHTML = '<div style="font-size:12px;color:var(--text3);">Nenhuma sessão registrada ainda</div>';
+
+  // History
+  const tbody = document.getElementById('h-history');
+  tbody.innerHTML = sessoes.slice(0,30).map(s => `
+    <tr>
+      <td>${fmtDateShort(s.data)}</td>
+      <td class="bold" style="color:${DISCIPLINES.find(d=>d.name===s.disc)?.color||'var(--text)'};">${s.disc}</td>
+      <td>${s.topico||'—'}</td>
+      <td><span class="badge badge-purple">${formatH(s.duracao)}</span></td>
+      <td style="max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${s.obs||'—'}</td>
+      <td><button class="del-btn" onclick="deleteSessao(${s.id})">✕</button></td>
+    </tr>`).join('') || '<tr><td colspan="6" style="text-align:center;color:var(--text3);">Nenhuma sessão registrada</td></tr>';
+}
+
+function deleteSessao(id) {
+  if (!confirm('Excluir esta sessão?')) return;
+  S.set('sessoes', getSessoes().filter(s => s.id !== id));
+  renderHoras();
+}
+
+// ══════════════════════════════════════════════
+// QUESTÕES
+// ══════════════════════════════════════════════
+function renderQuestoes() {
+  const questoes = getQuestoes().sort((a,b) => b.data.localeCompare(a.data));
+  const total = questoes.reduce((a,q) => a+q.total, 0);
+  const certas = questoes.reduce((a,q) => a+q.certas, 0);
+  const erradas = questoes.reduce((a,q) => a+q.erradas, 0);
+  const errosList = questoes.filter(q => q.erros);
+
+  document.getElementById('q-total').textContent = total;
+  document.getElementById('q-certas').textContent = certas;
+  document.getElementById('q-erradas').textContent = erradas;
+  document.getElementById('q-pct').textContent = total > 0 ? Math.round(certas/total*100)+'%' : '—';
+  document.getElementById('q-erros-count').textContent = errosList.length;
+
+  // By disc
+  const tbody = document.getElementById('q-by-disc');
+  tbody.innerHTML = '';
+  for (const disc of DISCIPLINES) {
+    const dq = questoes.filter(q => q.disc === disc.name);
+    if (dq.length === 0) continue;
+    const dt = dq.reduce((a,q) => a+q.total, 0);
+    const dc = dq.reduce((a,q) => a+q.certas, 0);
+    const pct = Math.round(dc/dt*100);
+    tbody.innerHTML += `<tr>
+      <td style="color:${disc.color};font-weight:500;">${disc.name}</td>
+      <td>${dt}</td><td style="color:var(--green);">${dc}</td>
+      <td><span class="badge ${pct>=70?'badge-green':pct>=50?'badge-amber':'badge-red'}">${pct}%</span></td>
+    </tr>`;
+  }
+  if (tbody.innerHTML === '') tbody.innerHTML = '<tr><td colspan="4" style="color:var(--text3);text-align:center;">Nenhuma questão registrada</td></tr>';
+
+  // Erros
+  const errosEl = document.getElementById('q-erros-list');
+  errosEl.innerHTML = errosList.slice(0,8).map(q => `
+    <div style="padding:8px 0;border-bottom:1px solid var(--border);">
+      <div style="font-size:11px;color:${DISCIPLINES.find(d=>d.name===q.disc)?.color||'var(--text3)'};">${q.disc} · ${fmtDateShort(q.data)}</div>
+      <div style="font-size:12px;color:var(--text2);margin-top:2px;">${q.erros}</div>
+    </div>`).join('') || '<div style="font-size:12px;color:var(--text3);">Nenhum erro anotado ainda</div>';
+
+  // History
+  const qTbody = document.getElementById('q-history');
+  qTbody.innerHTML = questoes.slice(0,30).map(q => `
+    <tr>
+      <td>${fmtDateShort(q.data)}</td>
+      <td style="color:${DISCIPLINES.find(d=>d.name===q.disc)?.color||'var(--text)'};">${q.disc}</td>
+      <td>${q.topico||'—'}</td>
+      <td>${q.total}</td>
+      <td style="color:var(--green);">${q.certas}</td>
+      <td><span class="badge ${Math.round(q.certas/q.total*100)>=70?'badge-green':Math.round(q.certas/q.total*100)>=50?'badge-amber':'badge-red'}">${Math.round(q.certas/q.total*100)}%</span></td>
+      <td><button class="del-btn" onclick="deleteQuestao(${q.id})">✕</button></td>
+    </tr>`).join('') || '<tr><td colspan="7" style="text-align:center;color:var(--text3);">Nenhum registro</td></tr>';
+}
+
+function deleteQuestao(id) {
+  if (!confirm('Excluir este registro?')) return;
+  S.set('questoes', getQuestoes().filter(q => q.id !== id));
+  renderQuestoes();
+}
+
+// ══════════════════════════════════════════════
+// JORNADA
+// ══════════════════════════════════════════════
+function renderJornada() {
+  const jornada = getJornada();
+  const el = document.getElementById('jornada-list');
+  if (jornada.length === 0) {
+    el.innerHTML = '<div class="empty"><div class="empty-icon">✦</div><div class="empty-text">Nenhuma entrada ainda. Registre como foi seu dia de estudos!</div></div>';
+    return;
+  }
+  el.innerHTML = jornada.map(j => `
+    <div class="journal-entry">
+      <div class="journal-mood">${j.mood}</div>
+      <div class="journal-date">${fmtDate(j.data)}</div>
+      ${j.estudou ? `<div style="font-size:12px;color:var(--accent2);margin-bottom:8px;font-weight:500;">${j.estudou}</div>` : ''}
+      <div class="journal-text">${j.texto}</div>
+      <button class="del-btn" style="position:absolute;bottom:12px;right:12px;" onclick="deleteJornada(${j.id})">✕</button>
+    </div>`).join('');
+}
+
+function deleteJornada(id) {
+  if (!confirm('Excluir esta entrada?')) return;
+  S.set('jornada', getJornada().filter(j => j.id !== id));
+  renderJornada();
+}
+
+// ══════════════════════════════════════════════
+// UTILS
+// ══════════════════════════════════════════════
+function formatH(min) {
+  if (!min) return '0h';
+  const h = Math.floor(min/60);
+  const m = min%60;
+  return h > 0 ? (m > 0 ? `${h}h${m}m` : `${h}h`) : `${m}m`;
+}
+
+function fmtDate(iso) {
+  if (!iso) return '—';
+  const d = new Date(iso);
+  return d.toLocaleDateString('pt-BR', { day:'2-digit', month:'short', year:'numeric' });
+}
+
+function fmtDateShort(dateStr) {
+  if (!dateStr) return '—';
+  const [y,m,d] = dateStr.includes('T') ? dateStr.slice(0,10).split('-') : dateStr.split('-');
+  return `${d}/${m}/${y.slice(2)}`;
+}
+
+function updateSidebar() {
+  const tracker = getTracker();
+  let total = 0, done = 0;
+  for (const topics of Object.values(tracker)) {
+    for (const v of Object.values(topics)) {
+      total++;
+      if (v.status === 'concluído') done++;
+    }
+  }
+  const pct = total > 0 ? Math.round(done/total*100) : 0;
+  document.getElementById('sb-pct').textContent = pct + '%';
+  document.getElementById('sb-prog').style.width = pct + '%';
+}
+
+// ══════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════
+initTracker();
+updateSidebar();
+renderDashboard();
+</script>
+</body>
+</html>
